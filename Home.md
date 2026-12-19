@@ -48,11 +48,16 @@ not belong there.
 ## The idea in one paragraph
 
 A config file in Ruby syntax is pleasant to
-read and edit, and loading one with `eval` or
-`require` is one line of code. The trouble is
-that the file then gets to run whatever it
-contains. RBON keeps the pleasant part and
-drops the execution: the dump is strict,
-restricted Ruby for Items only, and the loader
-is a small line-oriented parser that knows
-exactly that layout and nothing more.
+read and edit, and `eval` will even hand you
+back the data structure in one line. The
+trouble is that the file then gets to run
+whatever it contains. Ruby's own `load` and
+`require` do not help here either: they run
+the file just the same, but they return `true`
+rather than the data, unlike Lua, where a
+chunk can return its table. RBON keeps the
+pleasant part and drops the execution: the
+dump is strict, restricted Ruby for Items
+only, and the loader is a small line-oriented
+parser that knows exactly that layout and
+nothing more.
